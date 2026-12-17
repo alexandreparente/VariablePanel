@@ -24,6 +24,7 @@ repository=https://github.com/alexandreparente/variablePanel
 hasProcessingProvider=no
 # Uncomment the following line and add your changelog:
  changelog= 0.7 - Improved Dock visibility logic
+        - Fix Code Quality (Flake8) issues reported by the Security Scanning report.
         - Slimmer dock layout (removed extra margins).
         - Cancel now discards unsaved edits.
         - Keeps the selected scope on refresh; only reacts to layer variable changes.
