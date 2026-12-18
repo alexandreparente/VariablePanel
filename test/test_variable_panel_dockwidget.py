@@ -13,19 +13,17 @@ __date__ = "2024-11-16"
 __copyright__ = "Copyright 2024, Alexandre Parente Lima"
 
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 from .utilities import get_qgis_app
 
 QGIS_APP = get_qgis_app()
 
-# Patch iface inside the dockwidget module before it is imported,
-# so the module-level `from qgis.utils import iface` gets our mock.
+from variable_panel_dockwidget import VariablePanelDockWidget  # noqa: E402
+
+# The dock widget receives the QGIS interface through its constructor.
 _mock_iface = MagicMock()
 _mock_iface.activeLayer.return_value = None
-
-with patch("qgis.utils.iface", _mock_iface):
-    from variable_panel_dockwidget import VariablePanelDockWidget
 
 
 class VariablePanelDockWidgetTest(unittest.TestCase):
@@ -33,8 +31,7 @@ class VariablePanelDockWidgetTest(unittest.TestCase):
 
     def setUp(self):
         """Runs before each test."""
-        with patch("variable_panel_dockwidget.iface", _mock_iface):
-            self.dockwidget = VariablePanelDockWidget(None)
+        self.dockwidget = VariablePanelDockWidget(_mock_iface)
 
     def tearDown(self):
         """Runs after each test."""
